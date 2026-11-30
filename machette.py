@@ -553,42 +553,13 @@ EXAMPLE_PROVIDER_CONFIG = """\
 # -------------------------------------------------------------
 # Machette - subfinder & OneForAll API Key Configuration
 # -------------------------------------------------------------
-# Add your API keys below. Keys are automatically shared with both
-# subfinder and OneForAll.
+# Every data source subfinder can use with an API key is listed below.
+# Fill in only the ones you have; leave the rest on their YOUR_* placeholder
+# and they are ignored. The same keys are shared with OneForAll automatically.
+#
+# Composite keys use a colon: id:secret, email:key, user:key, host:key.
+# Run `subfinder -ls` to see every source your installed version supports.
 # -------------------------------------------------------------
-
-shodan:
-  - YOUR_SHODAN_API_KEY
-
-securitytrails:
-  - YOUR_SECURITYTRAILS_API_KEY
-
-virustotal:
-  - YOUR_VIRUSTOTAL_API_KEY
-
-censys:
-  - YOUR_CENSYS_API_ID:YOUR_CENSYS_API_SECRET
-
-chaos:
-  - YOUR_CHAOS_API_KEY
-
-github:
-  - YOUR_GITHUB_TOKEN
-
-fofa:
-  - YOUR_FOFA_EMAIL:YOUR_FOFA_KEY
-
-hunter:
-  - YOUR_HUNTER_API_KEY
-
-zoomeyeapi:
-  - YOUR_ZOOMEYE_API_KEY
-
-fullhunt:
-  - YOUR_FULLHUNT_API_KEY
-
-quake:
-  - YOUR_QUAKE_API_KEY
 
 bevigil:
   - YOUR_BEVIGIL_API_KEY
@@ -596,14 +567,94 @@ bevigil:
 binaryedge:
   - YOUR_BINARYEDGE_API_KEY
 
-whoisxmlapi:
-  - YOUR_WHOISXML_API_KEY
+bufferover:
+  - YOUR_BUFFEROVER_API_KEY
+
+builtwith:
+  - YOUR_BUILTWITH_API_KEY
+
+c99:
+  - YOUR_C99_API_KEY
+
+censys:
+  - YOUR_CENSYS_API_ID:YOUR_CENSYS_API_SECRET
+
+certspotter:
+  - YOUR_CERTSPOTTER_API_KEY
+
+chaos:
+  - YOUR_CHAOS_API_KEY
+
+chinaz:
+  - YOUR_CHINAZ_API_KEY
+
+dnsdb:
+  - YOUR_DNSDB_API_KEY
+
+dnsrepo:
+  - YOUR_DNSREPO_API_KEY
+
+facebook:
+  - YOUR_FACEBOOK_APP_ID:YOUR_FACEBOOK_APP_SECRET
+
+fofa:
+  - YOUR_FOFA_EMAIL:YOUR_FOFA_KEY
+
+fullhunt:
+  - YOUR_FULLHUNT_API_KEY
+
+github:
+  - YOUR_GITHUB_TOKEN
+
+hunter:
+  - YOUR_HUNTER_API_KEY
+
+intelx:
+  - YOUR_INTELX_HOST:YOUR_INTELX_KEY
+
+leakix:
+  - YOUR_LEAKIX_API_KEY
+
+netlas:
+  - YOUR_NETLAS_API_KEY
+
+passivetotal:
+  - YOUR_PASSIVETOTAL_USERNAME:YOUR_PASSIVETOTAL_KEY
+
+quake:
+  - YOUR_QUAKE_API_KEY
+
+redhuntlabs:
+  - YOUR_REDHUNTLABS_API_KEY
+
+robtex:
+  - YOUR_ROBTEX_API_KEY
+
+securitytrails:
+  - YOUR_SECURITYTRAILS_API_KEY
+
+shodan:
+  - YOUR_SHODAN_API_KEY
+
+threatbook:
+  - YOUR_THREATBOOK_API_KEY
 
 urlscan:
   - YOUR_URLSCAN_API_KEY
+
+virustotal:
+  - YOUR_VIRUSTOTAL_API_KEY
+
+whoisxmlapi:
+  - YOUR_WHOISXML_API_KEY
+
+zoomeyeapi:
+  - YOUR_ZOOMEYE_API_KEY
 """
 
-# subfinder provider name -> OneForAll api setting(s) (from ASM yuk1.py)
+# subfinder provider name -> OneForAll api setting(s).
+# Only the providers OneForAll also supports are mapped; the rest are still
+# used by subfinder, they just are not forwarded to OneForAll.
 ONEFORALL_KEY_MAP = {
     "securitytrails": ["securitytrails_api"],
     "shodan": ["shodan_api_key"],
@@ -618,6 +669,8 @@ ONEFORALL_KEY_MAP = {
     "fullhunt": ["fullhunt_api_key"],
     "quake": ["quake_api_key"],
     "bevigil": ["bevigil_api"],
+    "binaryedge": ["binaryedge_api_key"],
+    "passivetotal": ["passivetotal_api_username", "passivetotal_api_key"],
     "chinaz": ["chinaz_api"],
     "windvane": ["windvane_api_token"],
 }
