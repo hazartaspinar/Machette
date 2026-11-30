@@ -553,19 +553,20 @@ EXAMPLE_PROVIDER_CONFIG = """\
 # -------------------------------------------------------------
 # Machette - subfinder & OneForAll API Key Configuration
 # -------------------------------------------------------------
-# Every data source subfinder can use with an API key is listed below.
-# Fill in only the ones you have; leave the rest on their YOUR_* placeholder
-# and they are ignored. The same keys are shared with OneForAll automatically.
+# Every data source subfinder marks as needing an API key (subfinder -ls),
+# the few optional-key sources, and the extra sources OneForAll can use.
+# Fill in only the ones you have; leave the rest on YOUR_* and they are
+# ignored. The same keys are shared with OneForAll automatically.
 #
 # Composite keys use a colon: id:secret, email:key, user:key, host:key.
-# Run `subfinder -ls` to see every source your installed version supports.
+# Re-check your version's sources any time with: subfinder -ls
 # -------------------------------------------------------------
+
+alienvault:
+  - YOUR_ALIENVAULT_API_KEY
 
 bevigil:
   - YOUR_BEVIGIL_API_KEY
-
-binaryedge:
-  - YOUR_BINARYEDGE_API_KEY
 
 bufferover:
   - YOUR_BUFFEROVER_API_KEY
@@ -588,14 +589,23 @@ chaos:
 chinaz:
   - YOUR_CHINAZ_API_KEY
 
+digitalyama:
+  - YOUR_DIGITALYAMA_API_KEY
+
 dnsdb:
   - YOUR_DNSDB_API_KEY
+
+dnsdumpster:
+  - YOUR_DNSDUMPSTER_API_KEY
 
 dnsrepo:
   - YOUR_DNSREPO_API_KEY
 
-facebook:
-  - YOUR_FACEBOOK_APP_ID:YOUR_FACEBOOK_APP_SECRET
+domainsproject:
+  - YOUR_DOMAINSPROJECT_API_KEY
+
+driftnet:
+  - YOUR_DRIFTNET_API_KEY
 
 fofa:
   - YOUR_FOFA_EMAIL:YOUR_FOFA_KEY
@@ -606,20 +616,26 @@ fullhunt:
 github:
   - YOUR_GITHUB_TOKEN
 
-hunter:
-  - YOUR_HUNTER_API_KEY
-
 intelx:
   - YOUR_INTELX_HOST:YOUR_INTELX_KEY
 
 leakix:
   - YOUR_LEAKIX_API_KEY
 
+merklemap:
+  - YOUR_MERKLEMAP_API_KEY
+
 netlas:
   - YOUR_NETLAS_API_KEY
 
-passivetotal:
-  - YOUR_PASSIVETOTAL_USERNAME:YOUR_PASSIVETOTAL_KEY
+onyphe:
+  - YOUR_ONYPHE_API_KEY
+
+profundis:
+  - YOUR_PROFUNDIS_API_KEY
+
+pugrecon:
+  - YOUR_PUGRECON_API_KEY
 
 quake:
   - YOUR_QUAKE_API_KEY
@@ -629,6 +645,9 @@ redhuntlabs:
 
 robtex:
   - YOUR_ROBTEX_API_KEY
+
+rsecloud:
+  - YOUR_RSECLOUD_API_KEY
 
 securitytrails:
   - YOUR_SECURITYTRAILS_API_KEY
@@ -648,8 +667,29 @@ virustotal:
 whoisxmlapi:
   - YOUR_WHOISXML_API_KEY
 
+windvane:
+  - YOUR_WINDVANE_API_TOKEN
+
 zoomeyeapi:
   - YOUR_ZOOMEYE_API_KEY
+
+hackertarget:
+  - YOUR_HACKERTARGET_API_KEY
+
+reconeer:
+  - YOUR_RECONEER_API_KEY
+
+submd:
+  - YOUR_SUBMD_API_KEY
+
+binaryedge:
+  - YOUR_BINARYEDGE_API_KEY
+
+hunter:
+  - YOUR_HUNTER_API_KEY
+
+passivetotal:
+  - YOUR_PASSIVETOTAL_USERNAME:YOUR_PASSIVETOTAL_KEY
 """
 
 # subfinder provider name -> OneForAll api setting(s).
